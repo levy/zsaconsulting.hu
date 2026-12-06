@@ -170,13 +170,26 @@
         <label class="consent full"><input required type="checkbox" name="consent"><span>I have read the <a href="privacy/">privacy notice</a> and I consent to the processing of my data for the purpose of my request. *</span></label>
         <div class="full">
           <button class="btn btn-solid" type="submit">Send request</button>
-          <p class="form-note">The button opens your e-mail program with the completed message. You then send it.</p>
+          <p class="form-note">In the next step, you choose which e-mail service sends your request.</p>
         </div>
       </form>
-      <div class="status" id="request-status" role="status" tabindex="-1" hidden>
-        <h3>Now please send the e-mail.</h3>
-        <p>Your e-mail program opened with the completed message. If it did not open, please write directly to <a href="mailto:info@zsaconsulting.hu">info@zsaconsulting.hu</a>.</p>
-        <button class="btn btn-line" type="button" id="request-again">Back to the form</button>
+      <div class="send" id="request-send" tabindex="-1" hidden>
+        <h3>How do you want to send it?</h3>
+        <p>Your e-mail is ready, with the address, the subject and the text filled in. Choose where to open it, then send it from there.</p>
+        <div class="send-options" id="send-options">
+          <a class="btn btn-line" id="send-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+          <a class="btn btn-line" id="send-outlook" href="#" target="_blank" rel="noopener">Outlook.com</a>
+          <a class="btn btn-line" id="send-m365" href="#" target="_blank" rel="noopener">Microsoft 365</a>
+          <a class="btn btn-line" id="send-app" href="#">E-mail app</a>
+        </div>
+        <label class="field send-text"><span>Text of the e-mail</span>
+          <textarea id="send-text" rows="8" readonly data-label-to="To:" data-label-subject="Subject:"></textarea>
+        </label>
+        <div class="send-actions">
+          <button class="btn btn-line btn-small" type="button" id="send-copy">Copy text</button>
+          <button class="link-button" type="button" id="request-again">Back to the form</button>
+        </div>
+        <p class="send-copied" id="send-copied" role="status" hidden>The text is on your clipboard. Paste it into a new e-mail.</p>
       </div>
     </div>
   </div>

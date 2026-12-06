@@ -26,19 +26,31 @@
   }
 
   // The request form has no server. On submit, the script writes the
-  // filled-in fields into an e-mail to the address in data-to, and opens
-  // that e-mail in the visitor's e-mail program. The visitor sends it.
+  // filled-in fields into an e-mail to the address in data-to, and shows
+  // the ways to send it: a new message in Gmail, Outlook.com or
+  // Microsoft 365 (in a new tab), the e-mail program of the device
+  // (mailto:), or a copy of the text. The visitor sends the e-mail.
   var form = document.getElementById("request-form");
   if (!form) return;
-  var status = document.getElementById("request-status");
-  var again = document.getElementById("request-again");
+  var panel = document.getElementById("request-send");
+  var options = document.getElementById("send-options");
+  var appLink = document.getElementById("send-app");
+  var text = document.getElementById("send-text");
+  var copied = document.getElementById("send-copied");
+  var to = form.dataset.to;
+  var enc = encodeURIComponent;
+
+  // On phones, the e-mail program of the device is the best choice.
+  if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+    options.insertBefore(appLink, options.firstChild);
+  }
 
   // The label text without the "*" mark, and with ":" unless the label
   // is a question.
   var labelText = function (field) {
     var span = field.closest("label").querySelector("span");
-    var text = span.textContent.replace(/\s*\*\s*$/, "").trim();
-    return /\?$/.test(text) ? text : text + ":";
+    var label = span.textContent.replace(/\s*\*\s*$/, "").trim();
+    return /\?$/.test(label) ? label : label + ":";
   };
 
   form.addEventListener("submit", function (event) {
@@ -57,16 +69,39 @@
     if (message) lines.push("", message);
     var type = form.elements.type.value;
     var subject = form.dataset.subject + (type ? ": " + type : "");
-    window.location.href = "mailto:" + form.dataset.to +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(lines.join("\r\n"));
+    var body = lines.join("\r\n");
+
+    document.getElementById("send-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1" +
+      "&to=" + enc(to) + "&su=" + enc(subject) + "&body=" + enc(body);
+    document.getElementById("send-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose" +
+      "?to=" + enc(to) + "&subject=" + enc(subject) + "&body=" + enc(body);
+    document.getElementById("send-m365").href = "https://outlook.office.com/mail/deeplink/compose" +
+      "?to=" + enc(to) + "&subject=" + enc(subject) + "&body=" + enc(body);
+    appLink.href = "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body);
+    text.value = text.dataset.labelTo + " " + to + "\n" +
+      text.dataset.labelSubject + " " + subject + "\n\n" + body.replace(/\r\n/g, "\n");
+
+    copied.hidden = true;
     form.hidden = true;
-    status.hidden = false;
-    status.focus();
+    panel.hidden = false;
+    panel.focus();
   });
 
-  again.addEventListener("click", function () {
-    status.hidden = true;
+  document.getElementById("send-copy").addEventListener("click", function () {
+    var done = function () { copied.hidden = false; };
+    var fallback = function () {
+      text.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) { /* the text stays selected */ }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text.value).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById("request-again").addEventListener("click", function () {
+    panel.hidden = true;
     form.hidden = false;
   });
 })();

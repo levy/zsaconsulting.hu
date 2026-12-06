@@ -170,13 +170,26 @@
         <label class="consent full"><input required type="checkbox" name="consent"><span>Elolvastam az <a href="adatkezeles/">adatkezelési tájékoztatót</a>, és hozzájárulok adataim kezeléséhez az ajánlatkérés teljesítése céljából. *</span></label>
         <div class="full">
           <button class="btn btn-solid" type="submit">Kérés elküldése</button>
-          <p class="form-note">A gomb megnyitja a levelezőprogramját a kitöltött levéllel, amelyet Ön küld el.</p>
+          <p class="form-note">A következő lépésben kiválaszthatja, melyik levelezővel küldi el a kérést.</p>
         </div>
       </form>
-      <div class="status" id="request-status" role="status" tabindex="-1" hidden>
-        <h3>Már csak el kell küldenie a levelet.</h3>
-        <p>A levelezőprogramja megnyílt a kitöltött levéllel. Ha mégsem nyílt meg, írjon közvetlenül az <a href="mailto:info@zsaconsulting.hu">info@zsaconsulting.hu</a> címre.</p>
-        <button class="btn btn-line" type="button" id="request-again">Vissza az űrlaphoz</button>
+      <div class="send" id="request-send" tabindex="-1" hidden>
+        <h3>Hogyan küldi el?</h3>
+        <p>A levél elkészült: a címzett, a tárgy és a szöveg ki van töltve. Válassza ki, hol nyissa meg, és onnan küldje el.</p>
+        <div class="send-options" id="send-options">
+          <a class="btn btn-line" id="send-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+          <a class="btn btn-line" id="send-outlook" href="#" target="_blank" rel="noopener">Outlook.com</a>
+          <a class="btn btn-line" id="send-m365" href="#" target="_blank" rel="noopener">Microsoft 365</a>
+          <a class="btn btn-line" id="send-app" href="#">Levelezőprogram</a>
+        </div>
+        <label class="field send-text"><span>A levél szövege</span>
+          <textarea id="send-text" rows="8" readonly data-label-to="Címzett:" data-label-subject="Tárgy:"></textarea>
+        </label>
+        <div class="send-actions">
+          <button class="btn btn-line btn-small" type="button" id="send-copy">Szöveg másolása</button>
+          <button class="link-button" type="button" id="request-again">Vissza az űrlaphoz</button>
+        </div>
+        <p class="send-copied" id="send-copied" role="status" hidden>A szöveg a vágólapon van. Illessze be egy új levélbe.</p>
       </div>
     </div>
   </div>
