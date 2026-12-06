@@ -9,3 +9,6 @@ Source of the https://zsaconsulting.hu website, in Hungarian and English.
 - `plan/` holds the plans for the site.
 
 A push to `main` publishes the changes.
+
+To see the site on your computer, run
+`python3 -m http.server --directory docs` and open http://localhost:8000/.
