@@ -35,9 +35,10 @@ Facts for the privacy notice:
 
 - The site sets no cookies and has no analytics. So it needs no cookie
   banner.
-- The request form sends no data to a server. The e-mail program of the
-  client sends the e-mail, and Microsoft 365 receives it at
-  `info@zsaconsulting.hu`.
+- The request form sends no data to a server. The client sends the
+  e-mail with their own e-mail service (Gmail, Outlook.com,
+  Microsoft 365, the e-mail program of the device, or a copy of the
+  text), and Microsoft 365 receives it at `info@zsaconsulting.hu`.
 - The fonts are local files. The site loads nothing from other servers.
 - GitHub Pages hosts the site. The GitHub documentation says: "When a
   GitHub Pages site is visited, the visitor's IP address is logged and

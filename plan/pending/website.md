@@ -36,11 +36,23 @@ has no other function.
   (`docs/en/index.html`). Each page links to the other language and has
   `hreflang` tags.
 - Contact: `info@zsaconsulting.hu` (Microsoft 365), shown as a `mailto:`
-  link. The request form of the design stays, but it has no server:
-  `docs/js/site.js` writes the fields into an e-mail and opens it in the
-  visitor's e-mail program, and the visitor sends it. Without JavaScript,
-  the form action `mailto:` is the fallback. No outside form service
-  gets client data.
+  link. The request form of the design stays, but it has no server and
+  no outside service. On submit, `docs/js/site.js` writes the fields into
+  an e-mail and shows a send panel with: Gmail, Outlook.com and
+  Microsoft 365 (a new message in the visitor's webmail, in a new tab),
+  the e-mail program of the device (`mailto:`, first on touch screens),
+  and a copy of the text. The visitor sends the e-mail. Without
+  JavaScript, the form action `mailto:` is the fallback.
+  - Why not only `mailto:`: it opens what the visitor's computer has
+    registered. On 2026-12-06 it opened Firefox on this computer, because
+    Chrome had no web handler and `xdg-mime` gave `firefox_firefox.desktop`.
+    Most desktop visitors who use webmail have no handler.
+  - Why no form service: the user wants no third party with client data
+    and no spam route. Rejected: Web3Forms (India, US servers, no DPA),
+    Formspree (US). Formdall (Germany, DPA on the free plan) was the best
+    EU service, but the user selected no service at all.
+  - GitHub cannot receive the form: every GitHub API needs a secret token
+    in the page, and the public repository would make client data public.
 - The MX and TXT records do not change.
 - Design: the artboard "Epiteszeti (fekete-fehér)" (`design/Epiteszeti.dc.html`).
   The canvas opens on it. The other 4 artboards are one other layout in
@@ -108,6 +120,8 @@ with a local `python3 -m http.server` on a copy of `docs/`:
 - Screenshots at 320, 390, 768, 1024 and 1440px, and with the menu open.
 - An overflow check on all 4 pages at 15 widths from 320 to 1440px: no
   element is wider than its box, and no page scrolls sideways.
-- A form test in both languages: the `mailto:` link has the expected
+- A form test in both languages: the Gmail, Outlook.com, Microsoft 365
+  and `mailto:` links and the copy text have the expected address,
   subject and body (UTF-8, CRLF line breaks, `&`, `?` and `=` in the
-  message), and the page shows the status message.
+  message), and the page shows the send panel. The webmail links were
+  not tested with real accounts.
