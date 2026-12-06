@@ -10,8 +10,10 @@ has no other function.
 
 - The initial design is a Design canvas on claude.ai in another
   organization: `https://claude.ai/artifact/VJZUM3UQCfTVgQBSqatvQF#play-29deb5c9aedd`.
-  Without a login, the canvas files give HTTP 403. We need an export of
-  the design.
+  A copy is at `https://claude.ai/artifact/36kqWD4xtBGHvbbaNHd4LM#play-29deb5c9aedd`.
+  Both canvases are outside the organization of the Claude Code session,
+  and without a login their canvas files give HTTP 403. We need an
+  export of the design.
 - The DNS servers are `ns1.sybell.hu` and `ns2.sybell.hu`.
 - The apex A record is `79.172.249.237` (`cpanel17.sybell.hu`). That
   server shows a 163-byte placeholder page and has no valid HTTPS
@@ -33,7 +35,7 @@ has no other function.
 - Languages: Hungarian at `/` (`docs/index.html`), English at `/en/`
   (`docs/en/index.html`). Each page links to the other language and has
   `hreflang` tags.
-- Contact: a `mailto:` link to her Microsoft 365 address. No contact
+- Contact: a `mailto:` link to `info@zsaconsulting.hu` (Microsoft 365). No contact
   form, because a form needs an outside service that handles client data.
 - The MX and TXT records do not change.
 
@@ -41,7 +43,7 @@ has no other function.
 
 - [x] 1. Create the repository `levy/zsaconsulting.hu` and add this plan.
 - [ ] 2. Get the design as an export (HTML or zip) or as screenshots.
-- [ ] 3. Get the e-mail address that the site shows.
+- [x] 3. Get the e-mail address that the site shows: `info@zsaconsulting.hu`.
 - [ ] 4. Write the Hungarian page `docs/index.html` and `docs/css/site.css`
       from the design.
 - [ ] 5. Write the English page `docs/en/index.html`.
