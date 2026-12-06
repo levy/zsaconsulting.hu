@@ -75,17 +75,12 @@ has no other function.
 - [x] 6. Add `docs/.nojekyll`, `docs/404.html`, `docs/robots.txt`,
       `docs/sitemap.xml` and `docs/favicon.svg`.
 - [ ] 6a. Get the missing content from her and replace the placeholders:
-      - phone number (`[TELEFONSZÁM]`, `[PHONE NUMBER]`), or remove the line
-      - the number of working days for a quote (`[X]`)
-      - registered office and tax number (`[székhely]`, `[adószám]`); the
-        Hungarian e-commerce law (2001. évi CVIII. törvény, 4. §) also asks
-        for the company registration number
-      - 4 black-and-white photos: hero building, building detail, land or
-        cityscape, portrait
-      - the text of the privacy notice (both languages)
-      - her check of the English text
-- [ ] 6b. Turn on GitHub Pages: branch `main`, folder `/docs`. Check the
-      preview at `https://levy.github.io/zsaconsulting.hu/`.
+      see `plan/pending/missing-content.md` (questions in Hungarian,
+      photo sizes, steps).
+- [x] 6b. Turn on GitHub Pages: branch `main`, folder `/docs`. Check the
+      preview at `https://levy.github.io/zsaconsulting.hu/`. Done
+      2026-12-06: the first build needed 22 s, all files give HTTP 200,
+      and the page renders with its fonts.
 - [ ] 6c. Add `docs/CNAME` (`zsaconsulting.hu`) together with the DNS
       change (step 8). Before that, a CNAME file sends the preview to the
       old Sybell server.
